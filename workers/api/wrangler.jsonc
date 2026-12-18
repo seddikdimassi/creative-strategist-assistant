@@ -1,0 +1,33 @@
+{
+  // Avant de déployer : renseigner BETTER_AUTH_URL et database_id avec vos propres valeurs.
+  // L'API n'est pas exposée directement aux navigateurs : le site (jalgha-web) relaie /api/* par service binding,
+  // ce qui garde les cookies de session sur la même origine que le site.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "jalgha-api",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    // Origine publique du site, par laquelle passent toutes les requêtes. Pas un secret.
+    // En local, .dev.vars la remplace par http://localhost:5173.
+    "BETTER_AUTH_URL": "https://<votre-site>.workers.dev",
+  },
+  // BETTER_AUTH_SECRET : secret Cloudflare (`wrangler secret put BETTER_AUTH_SECRET`), jamais dans le repo.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jalgha",
+      // Identifiant renvoyé par `wrangler d1 create jalgha --location weur`.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../packages/db/migrations",
+    },
+  ],
+  // Limites de débit (approximatives, par région). Simple configuration, aucune ressource facturée créée.
+  "ratelimits": [
+    // Lecture d'URL : 10 par minute et par utilisateur.
+    { "name": "READ_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    // Connexion, inscription, changement de mot de passe : 10 par minute et par adresse IP.
+    { "name": "AUTH_LIMITER", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } },
+  ],
+}

@@ -1,0 +1,27 @@
+{
+  // Site : front statique (build Vite) + relais /api/* vers jalgha-api et des chemins MCP/OAuth vers
+  // jalgha-mcp, par service bindings (gratuit). Le MCP n'a pas d'adresse propre : il passe par ici.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "jalgha-web",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Ces chemins passent d'abord par le Worker (relais), tout le reste est servi en statique.
+    "run_worker_first": [
+      "/api/*",
+      "/mcp",
+      "/mcp/*",
+      "/oauth/*",
+      "/.well-known/oauth-protected-resource",
+      "/.well-known/oauth-protected-resource/*",
+      "/.well-known/oauth-authorization-server",
+    ],
+  },
+  "services": [
+    { "binding": "API", "service": "jalgha-api" },
+    { "binding": "MCP", "service": "jalgha-mcp" },
+  ],
+}

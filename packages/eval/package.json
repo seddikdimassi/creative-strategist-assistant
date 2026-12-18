@@ -1,0 +1,18 @@
+{
+  "name": "@jalgha/eval",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Outils d'évaluation INTERNES (test à l'aveugle). Jamais servis aux clients ni via le MCP.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "blind-test": "node src/cli.ts"
+  },
+  "devDependencies": {
+    "@jalgha/core": "workspace:*"
+  }
+}

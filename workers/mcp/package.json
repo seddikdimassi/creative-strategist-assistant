@@ -1,0 +1,22 @@
+{
+  "name": "@jalgha/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8788",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.4.0",
+    "@jalgha/core": "workspace:*",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "^0.35.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "wrangler": "^4.171.0"
+  }
+}

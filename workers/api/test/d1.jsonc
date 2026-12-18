@@ -1,0 +1,12 @@
+{
+  // Configuration de test uniquement : base D1 locale en mémoire (aucune ressource Cloudflare).
+  "name": "jalgha-api-test",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jalgha-test",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+    },
+  ],
+}

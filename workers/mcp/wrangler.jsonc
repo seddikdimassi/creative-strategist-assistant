@@ -1,0 +1,25 @@
+{
+  // Serveur MCP protégé par OAuth (workers-oauth-provider). Pas d'adresse propre : joignable seulement par le site (jalgha-web), qui
+  // relaie /mcp, /oauth/* et /.well-known/oauth-* par service binding. Origine OAuth = origine du site.
+  // En local, .dev.vars (ignoré par git) remplace les deux variables par des adresses localhost.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "jalgha-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "preview_urls": false,
+  // Clients, autorisations et jetons hachés. Identifiant renvoyé par `wrangler kv namespace create OAUTH_KV`.
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "00000000000000000000000000000000" }],
+  "services": [
+    // Session du site (GET /api/v1/me) pour la page d'autorisation.
+    { "binding": "API", "service": "jalgha-api" },
+    // Lectures de données par RPC : entrée non joignable en HTTP.
+    { "binding": "DATA", "service": "jalgha-api", "entrypoint": "McpGateway" },
+  ],
+  "vars": {
+    "MCP_PUBLIC_ORIGIN": "https://<votre-site>.workers.dev",
+    "SITE_URL": "https://<votre-site>.workers.dev",
+  },
+}
